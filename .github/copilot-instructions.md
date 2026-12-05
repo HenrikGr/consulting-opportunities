@@ -1,14 +1,9 @@
-# Consulting Opportunities Remote
+# Consulting Opportunities Remote — Copilot Instructions
 
-This repository owns the Consulting Opportunities application functionality.
+The authoritative repository-specific instructions for this repository are maintained centrally in the ASE repository:
 
-It is located at the workspace root under `consulting-opportunities/` and is maintained independently of other repositories.
+`../hgc-ase/docs/development/learning-register/instruction-baselines/consulting-opportunities/copilot-instructions.md`
 
-The Remote is responsible only for:
-- Its own user interface.
-- Its domain-specific logic and validation.
-- Its feature-specific errors.
+**You MUST read and follow that file when working in this repository.** Treat it as the authoritative Consulting Opportunities Remote instruction source; do not rely on copied, cached or remembered versions.
 
-The Remote must not implement or duplicate platform capabilities (routing, authentication, shared HTTP). The Host–Remote integration is currently limited to the exposed Module Federation module and the Remote release manifest. A more detailed contract has not been decided.
-
-Respect the established integration contracts between the Remote and Host.
+The path above is relative to the `consulting-opportunities/` repository root in the Development workspace. If it cannot be resolved, establish the workspace root and verify that the `hgc-ase/` repository is available. If the file remains inaccessible, report that explicitly rather than substituting assumptions.
