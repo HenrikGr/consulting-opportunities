@@ -1,0 +1,12 @@
+name: Minimal private reusable test caller
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-reuse:
+    uses: HenrikGr/hgc-mfe-workflow/.github/workflows/minimal-test.yml@4f6eadd
