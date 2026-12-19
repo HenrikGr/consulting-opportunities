@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "key": "consultingOpportunities",
+  "federationName": "consultingOpportunities",
+  "entryFilename": "consultingOpportunitiesEntry.js",
+  "exposes": {
+    "./mount": {
+      "source": "./src/mount.jsx",
+      "kind": "remote-mount-v1"
+    }
+  }
+}
