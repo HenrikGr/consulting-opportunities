@@ -51,6 +51,8 @@ Reusable workflow pin:
 - PR verification: `HenrikGr/hgc-mfe-workflow/.github/workflows/verify.yml@7f5c1f60a8ff2fe505ee4f277d552f7f0b0db28f`
 - Main publication: `HenrikGr/hgc-mfe-workflow/.github/workflows/publish.yml@7f5c1f60a8ff2fe505ee4f277d552f7f0b0db28f`
 
+Private-repository reusable workflow verification is handled through the caller's PR workflow.
+
 ## How to run and develop locally
 
 Install dependencies and start the development server:
