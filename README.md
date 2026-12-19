@@ -1,22 +1,20 @@
 # Consulting Opportunities — Module Federation Remote
 
-Consulting Opportunities is a React feature exposed as a Module Federation Remote. The Host loads it at runtime rather than bundling it into the Host build.
+Consulting Opportunities is the first real HGC-AB MFE Remote. It exposes
+`./mount` through the framework-neutral Remote Mount Contract V1 and is
+built independently for runtime loading by the HGC-AB Host.
 
 ## How to integrate with the Host
 
-The consuming Host in this PoC is [`HenrikGr/hgc-ab`](https://github.com/HenrikGr/hgc-ab).
+- **Remote key:** `consultingOpportunities`
+- **Federation identity:** `consultingOpportunities`
+- **Exposed module:** `./mount`
+- **Contribution kind:** `remote-mount-v1`
+- **Remote entry:** `consultingOpportunitiesEntry.js`
 
-- **Federation identity:** `consultingOpportunities`, derived from the package name by `vite.config.js`.
-- **Exposed module:** `./FeatureButton`.
-- **Remote entry:** `consultingOpportunitiesEntry.js`.
-- **Discovery:** configure the Host to use the stable manifest URL below. The Host loads the manifest and then the version-specific entry.
-- **Current event:** the feature button dispatches `consulting-opportunities:clicked`. This is a PoC signal, not a stable application API or general cross-repository contract.
-
-Stable manifest URL:
-
-`https://github.com/HenrikGr/consulting-opportunities/releases/latest/download/remote-manifest.json`
-
-The Host's `public/microfrontends.json` points to this URL. See the Host's [Microfrontend Architecture](https://github.com/HenrikGr/hgc-ab/blob/main/docs/MICROFRONTEND-ARCHITECTURE.md) document for the complete loading and fallback flow.
+The values are declared in `mfe.remote.json`. Vite consumes that metadata for
+federation identity, entry filename and expose declarations. Native
+Module Federation `shared` configuration remains directly in `vite.config.js`.
 
 ## Technical modules
 
@@ -26,7 +24,7 @@ The Host's `public/microfrontends.json` points to this URL. See the Host's [Micr
 | --- | --- |
 | `react` | Defines the feature UI as React components. |
 | `react-dom` | Provides React's browser DOM rendering integration. |
-| `@module-federation/enhanced` | Provides Module Federation runtime capabilities used by the integration. |
+| `@module-federation/vite` | Provides build-time federation integration. |
 
 ### Development and build dependencies
 
@@ -34,29 +32,31 @@ The Host's `public/microfrontends.json` points to this URL. See the Host's [Micr
 | --- | --- |
 | `vite` | Runs the development server and builds the application. |
 | `@vitejs/plugin-react` | Integrates React support into Vite. |
-| `@module-federation/vite` | Integrates Module Federation with the Vite build. |
-| `vitest` | Test runner dependency available to the project. |
-| `playwright` | Browser automation tooling dependency. |
-
-The package scripts currently run the Node test runner through `npm test`; use the scripts defined in `package.json` as the source of truth for available commands.
+| `vite` | Runs the development server and builds the application. |
+| `vitest` | Unit-level contract and lifecycle tests. |
+| `playwright` | Browser verification where applicable. |
 
 ## How to publish a release
 
-The release workflow builds a stable package version and publishes a GitHub Release tagged `vX.Y.Z`. The release contains versioned build assets and `remote-manifest.json`. The manifest describes the current release and, when available, a fallback release.
+The reusable HGC MFE workflow validates metadata and builds this repository.
+It publishes a new immutable GitHub Release tagged `vX.Y.Z` and a schema-v2
+`remote-manifest.json`. It does not activate or roll back the release in the
+central Registry.
 
-Version-specific asset URLs ensure that the entry and its chunks are loaded from the same release.
+Published versioned assets must never be overwritten. A second compatible
+release is required before that release can be used as fallback.
 
-**Distribution rules:**
-- Consumers use the GitHub Release and manifest, not a CI workflow artifact.
-- Treat published versioned release assets as immutable. Publish a new version instead of replacing files.
-- Release verification must fail if required assets are missing or unusable; publication must not proceed after failed verification.
+Reusable workflow pin:
+
+- PR verification: `HenrikGr/hgc-mfe-workflow/.github/workflows/verify.yml@ed434fd49b4c146f6a1f4e76b735949d20700bba`
+- Main publication: `HenrikGr/hgc-mfe-workflow/.github/workflows/publish.yml@ed434fd49b4c146f6a1f4e76b735949d20700bba`
 
 ## How to run and develop locally
 
 Install dependencies and start the development server:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -73,7 +73,5 @@ Run the automated test suite:
 ```bash
 npm test
 ```
-
-The Host provides a local proxy for GitHub Release assets during Host development and preview; that proxy is owned by the Host and is not part of the Remote runtime.
 
 This repository is public. Do not commit secrets or credentials.
