@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   verify:
-    uses: HenrikGr/hgc-mfe-workflow/.github/workflows/verify.yml@7f5c1f60a8ff2fe505ee4f277d552f7f0b0db28f
+    uses: HenrikGr/hgc-mfe-workflow/.github/workflows/verify.yml@33cb4338a20114fc5fd08bdecdbf3248a65c0837
     with:
       node-version: '24.22.0'
       install-command: 'npm ci'
@@ -18,3 +18,6 @@ jobs:
       build-output-directory: 'dist'
       remote-metadata-file: 'mfe.remote.json'
       production-profile: true
+      workflow-ref: '33cb4338a20114fc5fd08bdecdbf3248a65c0837'
+    secrets:
+      workflow-repository-token: ${{ secrets.HGC_MFE_WORKFLOW_READ_TOKEN }}
