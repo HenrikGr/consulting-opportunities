@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   publish:
-    uses: HenrikGr/hgc-mfe-workflow/.github/workflows/publish.yml@7f5c1f60a8ff2fe505ee4f277d552f7f0b0db28f
+    uses: HenrikGr/hgc-mfe-workflow/.github/workflows/publish.yml@28c7c4d9f6f8298723cbb16405d3fccd509ca32a
     with:
       node-version: '24.22.0'
       install-command: 'npm ci'
