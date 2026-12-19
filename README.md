@@ -48,8 +48,8 @@ release is required before that release can be used as fallback.
 
 Reusable workflow pin:
 
-- PR verification: `HenrikGr/hgc-mfe-workflow/.github/workflows/verify.yml@ed434fd49b4c146f6a1f4e76b735949d20700bba`
-- Main publication: `HenrikGr/hgc-mfe-workflow/.github/workflows/publish.yml@ed434fd49b4c146f6a1f4e76b735949d20700bba`
+- PR verification: `HenrikGr/hgc-mfe-workflow/.github/workflows/verify.yml@7f5c1f60a8ff2fe505ee4f277d552f7f0b0db28f`
+- Main publication: `HenrikGr/hgc-mfe-workflow/.github/workflows/publish.yml@7f5c1f60a8ff2fe505ee4f277d552f7f0b0db28f`
 
 ## How to run and develop locally
 
