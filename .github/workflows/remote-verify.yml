@@ -18,3 +18,6 @@ jobs:
       build-output-directory: 'dist'
       remote-metadata-file: 'mfe.remote.json'
       production-profile: true
+      workflow-ref: '28c7c4d9f6f8298723cbb16405d3fccd509ca32a'
+    secrets:
+      workflow-repository-token: ${{ secrets.HGC_MFE_WORKFLOW_READ_TOKEN }}
