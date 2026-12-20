@@ -48,8 +48,17 @@ release is required before that release can be used as fallback.
 
 Reusable workflow pin:
 
-- PR verification: `HenrikGr/hgc-mfe-workflow/.github/workflows/verify.yml@7f5c1f60a8ff2fe505ee4f277d552f7f0b0db28f`
-- Main publication: `HenrikGr/hgc-mfe-workflow/.github/workflows/publish.yml@7f5c1f60a8ff2fe505ee4f277d552f7f0b0db28f`
+- PR verification: `HenrikGr/hgc-mfe-workflow/.github/workflows/verify.yml@98e367d10f6a80a3a5831d75ff8d1e1590ba5a31`
+- Main publication: `HenrikGr/hgc-mfe-workflow/.github/workflows/publish.yml@2ccb03e42d7553a15156a86d5b243af8fff410db`
+
+GitHub's native Release metadata is authoritative for the published version. The
+workflow verifies the GitHub Release ID, tag, source commit, assets and sizes/digests
+where available. `mfe.remote.json` is the Remote build contract used to generate
+Manifest V2; it is not a custom GitHub Release Metadata schema. `remote-manifest.json`
+is published as a GitHub Release asset and describes the Remote entry and exposes.
+Automatic registration dispatch identifies the release and publication run to Registry;
+Registry retrieves and verifies the Release independently before adding it to the
+Release Catalog.
 
 ## How to run and develop locally
 
