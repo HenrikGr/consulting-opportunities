@@ -11,8 +11,11 @@ The target implementation publishes the Remote entry, generated assets and
 schema-v2 `remote-manifest.json` as GitHub Release assets. Version-specific
 asset URLs remain required. Registry V2 and the per-release manifest replace
 the stable `latest/download/remote-manifest.json` discovery mechanism.
-Published versioned assets remain immutable. Publication and active Registry
-selection are separate operations.
+Published versioned assets are architecturally treated as immutable: the workflow
+must reject reused tags/releases and never overwrite or replace published assets.
+Platform-enforced GitHub immutable Release behavior must not be assumed unless
+repository configuration and GitHub API evidence establish it. Publication and active
+Registry selection remain separate operations.
 
 ## Alternatives we considered and rejected
 
