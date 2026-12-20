@@ -39,9 +39,11 @@ Module Federation `shared` configuration remains directly in `vite.config.js`.
 ## How to publish a release
 
 The reusable HGC MFE workflow validates metadata and builds this repository.
-It publishes a new immutable GitHub Release tagged `vX.Y.Z` and a schema-v2
-`remote-manifest.json`. It does not activate or roll back the release in the
-central Registry.
+It publishes a new versioned GitHub Release tagged `vX.Y.Z` and a schema-v2
+`remote-manifest.json`. The publication process rejects reused tags and asset
+replacement. GitHub platform immutability is not assumed unless repository
+configuration and GitHub API evidence establish it. It does not activate or
+roll back the release in the central Registry.
 
 Published versioned assets must never be overwritten. A second compatible
 release is required before that release can be used as fallback.
@@ -59,6 +61,14 @@ is published as a GitHub Release asset and describes the Remote entry and expose
 Automatic registration dispatch identifies the release and publication run to Registry;
 Registry retrieves and verifies the Release independently before adding it to the
 Release Catalog.
+
+The three lifecycle domains are:
+
+- GitHub Release: native published-release metadata and assets.
+- Registry Release Catalog: accepted/registered releases, independent of runtime activation.
+- Runtime `registry.json`: active/fallback releases and application/contribution configuration.
+
+Registry registration is separate from activation and never writes state back to GitHub.
 
 ## How to run and develop locally
 
