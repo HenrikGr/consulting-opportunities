@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   publish:
-    uses: HenrikGr/hgc-mfe-workflow/.github/workflows/publish.yml@98e367d10f6a80a3a5831d75ff8d1e1590ba5a31
+    uses: HenrikGr/hgc-mfe-workflow/.github/workflows/publish.yml@2ccb03e42d7553a15156a86d5b243af8fff410db
     with:
       node-version: '24.22.0'
       install-command: 'npm ci'
@@ -18,6 +18,9 @@ jobs:
       build-output-directory: 'dist'
       remote-metadata-file: 'mfe.remote.json'
       production-profile: true
-      workflow-ref: '98e367d10f6a80a3a5831d75ff8d1e1590ba5a31'
+      workflow-ref: '2ccb03e42d7553a15156a86d5b243af8fff410db'
+      registry-repository: 'HenrikGr/hgc-mfe-registry'
+      registry-workflow: 'registry-registration.yml'
     secrets:
       workflow-repository-token: ${{ secrets.HGC_GITHUB_TOKEN }}
+      registry-dispatch-token: ${{ secrets.HGC_GITHUB_TOKEN }}

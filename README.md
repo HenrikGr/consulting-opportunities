@@ -40,16 +40,28 @@ Module Federation `shared` configuration remains directly in `vite.config.js`.
 
 The reusable HGC MFE workflow validates metadata and builds this repository.
 It publishes a new immutable GitHub Release tagged `vX.Y.Z` and a schema-v2
-`remote-manifest.json`. It does not activate or roll back the release in the
-central Registry.
+`remote-manifest.json`. After successful publication and release verification,
+the workflow automatically dispatches Registry registration.
+
+Registration creates a catalog-only pull request in
+`HenrikGr/hgc-mfe-registry` for the verified Release. It does not activate the
+Release in the runtime Registry or select it as active or fallback. Activation
+and rollback remain separate, controlled Registry operations.
 
 Published versioned assets must never be overwritten. A second compatible
 release is required before that release can be used as fallback.
 
 Reusable workflow pin:
 
-- PR verification: `HenrikGr/hgc-mfe-workflow/.github/workflows/verify.yml@7f5c1f60a8ff2fe505ee4f277d552f7f0b0db28f`
-- Main publication: `HenrikGr/hgc-mfe-workflow/.github/workflows/publish.yml@7f5c1f60a8ff2fe505ee4f277d552f7f0b0db28f`
+- PR verification: `HenrikGr/hgc-mfe-workflow/.github/workflows/verify.yml@98e367d10f6a80a3a5831d75ff8d1e1590ba5a31`
+- Main publication: `HenrikGr/hgc-mfe-workflow/.github/workflows/publish.yml@2ccb03e42d7553a15156a86d5b243af8fff410db`
+
+The publication workflow uses `HGC_GITHUB_TOKEN` for two purposes:
+
+- `workflow-repository-token` reads the private reusable workflow
+  implementation.
+- `registry-dispatch-token` dispatches the Registry registration workflow
+  after the published Release has been verified.
 
 ## How to run and develop locally
 
