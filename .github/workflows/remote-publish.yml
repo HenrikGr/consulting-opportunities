@@ -20,4 +20,4 @@ jobs:
       production-profile: true
       workflow-ref: '98e367d10f6a80a3a5831d75ff8d1e1590ba5a31'
     secrets:
-      workflow-repository-token: ${{ secrets.HGC_MFE_WORKFLOW_READ_TOKEN }}
+      workflow-repository-token: ${{ secrets.HGC_GITHUB_TOKEN }}
