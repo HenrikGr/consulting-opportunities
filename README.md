@@ -16,12 +16,21 @@ The values are declared in `mfe.remote.json`. Vite consumes that metadata for
 federation identity, entry filename and expose declarations. Native
 Module Federation `shared` configuration remains directly in `vite.config.js`.
 
-The application placement is selected separately when the application is
-registered in the Registry. The Remote developer may request `routeTarget:
-root` or `routeTarget: application`; the Registry records that choice and
-requires the matching Host slot (`root.main` or `application.main`). This is
-application-placement configuration, not release metadata, so changing the
-placement does not require a new Remote build or release.
+The Remote declares its exposed module and contribution kind; it does not
+choose its runtime placement. Application registration and contribution
+placement are controlled separately by HGC-MFE-Registry through the Runtime
+Registry.
+
+The Host provides the generic application route
+`/apps/$applicationId`, which renders the `application.main` slot for the
+selected application. A Remote contribution may also be assigned to the
+Host-owned `landing.main` slot, which has a global capacity of one
+`remote-mount-v1` contribution. Whether Consulting Opportunities is assigned
+to `landing.main` is a separate Registry configuration decision; it does not
+change the application's generic route.
+
+Runtime placement is not release metadata. Changing a contribution's placement
+does not require a new Remote build or release.
 
 ## Technical modules
 
@@ -31,15 +40,14 @@ placement does not require a new Remote build or release.
 | --- | --- |
 | `react` | Defines the feature UI as React components. |
 | `react-dom` | Provides React's browser DOM rendering integration. |
-| `@module-federation/vite` | Provides build-time federation integration. |
 
 ### Development and build dependencies
 
 | Module | Purpose |
 | --- | --- |
+| `@module-federation/vite` | Provides build-time federation integration. |
 | `vite` | Runs the development server and builds the application. |
 | `@vitejs/plugin-react` | Integrates React support into Vite. |
-| `vite` | Runs the development server and builds the application. |
 | `vitest` | Unit-level contract and lifecycle tests. |
 | `playwright` | Browser verification where applicable. |
 
@@ -52,8 +60,8 @@ the workflow automatically dispatches Registry registration.
 
 Registration creates a catalog-only pull request in
 `HenrikGr/hgc-mfe-registry` for the verified Release. It does not activate the
-Release in the runtime Registry or select it as active or fallback. Activation
-and rollback remain separate, controlled Registry operations.
+Release in the Runtime Registry or select it as active or fallback. Activation
+and rollback are separate, controlled Runtime Registry operations.
 
 Published versioned assets must never be overwritten. A second compatible
 release is required before that release can be used as fallback.
