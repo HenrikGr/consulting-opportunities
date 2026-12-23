@@ -16,6 +16,13 @@ The values are declared in `mfe.remote.json`. Vite consumes that metadata for
 federation identity, entry filename and expose declarations. Native
 Module Federation `shared` configuration remains directly in `vite.config.js`.
 
+The application placement is selected separately when the application is
+registered in the Registry. The Remote developer may request `routeTarget:
+root` or `routeTarget: application`; the Registry records that choice and
+requires the matching Host slot (`root.main` or `application.main`). This is
+application-placement configuration, not release metadata, so changing the
+placement does not require a new Remote build or release.
+
 ## Technical modules
 
 ### Runtime dependencies
