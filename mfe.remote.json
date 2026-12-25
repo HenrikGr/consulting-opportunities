@@ -9,13 +9,10 @@
       "kind": "remote-mount-v1"
     }
   },
-  "landing": {
-    "contributions": [
-      {
-        "id": "overview",
-        "exposedModule": "./mount",
-        "slotId": "landing.main"
-      }
-    ]
-  }
+  "contributions": [
+    {
+      "id": "overview",
+      "slotId": "landing.main"
+    }
+  ]
 }
